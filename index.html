@@ -268,9 +268,10 @@ function openPage(k){
   <div class="toc">${p.sections.map((s,i)=>`<button type="button" data-i="${i}"><span class="ty">${i+1}. ${esc(s.type)}</span>${esc(s.title)}</button>`).join("")}</div>`;
   $("x").onclick=close;$("pv").onclick=()=>openPage(k-1);$("nx").onclick=()=>openPage(k+1);
   $("side").querySelectorAll(".toc button").forEach(b=>b.onclick=()=>{const m=$("sec"+b.dataset.i);$("viewer").scrollTop=m.offsetTop});
-  $("modal").classList.add("open");
+  $("modal").classList.add("open");toTop();
 }
 let cur=-1;
+function toTop(){const v=$("viewer");v.scrollTop=0;requestAnimationFrame(()=>{v.scrollTop=0});setTimeout(()=>{v.scrollTop=0},120)}
 function open(k){
   mode="frame";cur=k; const s=shown[k];
   $("viewer").innerHTML=s.pieces.map(x=>x.sheet?`<div class="pk" style="aspect-ratio:${x.w}/${x.h}"><img onerror="retryImg(this)" src="img/${esc(x.sheet)}" width="${x.w}" height="${x.sh}" style="margin-top:-${(x.sy/x.w*100).toFixed(4)}%" alt=""></div>`:`<img onerror="retryImg(this)" src="img/${esc(x.src)}" width="${x.w}" height="${x.h}" alt="">`).join(""); $("viewer").scrollTop=0;
@@ -281,7 +282,7 @@ function open(k){
   $("x").onclick=close; $("pv").onclick=()=>open(k-1); $("nx").onclick=()=>open(k+1);
   $("cp").onclick=()=>copyFrame(s); $("sv").onclick=()=>saveFrame(s);
   $("en").onclick=()=>toggleEn(s,$("en"));showWhy(s);
-  $("modal").classList.add("open");
+  $("modal").classList.add("open");toTop();
 }
 $("home").onclick=e=>{e.preventDefault();close();st.cat="전체";st.type="전체";draw();window.scrollTo(0,0)};
 function close(){$("modal").classList.remove("open");cur=-1;if(dirty){dirty=false;const y=window.scrollY;draw();window.scrollTo(0,y)}}
