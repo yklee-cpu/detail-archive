@@ -89,6 +89,9 @@ main{max-width:1280px;margin:0 auto;padding:24px 24px 64px}
 .acts{display:flex;gap:6px}
 .acts button{flex:1;border:1px solid var(--line);border-radius:6px;padding:8px 0;font-size:13px;background:#fff;display:flex;align-items:center;justify-content:center;gap:4px}
 .acts button:hover{border-color:var(--ink)}
+.figbtn{width:100%;margin-top:8px;border:1px solid #111;border-radius:6px;padding:9px 0;background:#111;color:#fff;font-size:13px;cursor:pointer}.figreg{margin-top:6px;border:0;background:none;padding:0;color:#999;font-size:12px;text-decoration:underline;cursor:pointer;align-self:flex-start}
+.pastebox{border:1.5px dashed #bbb;border-radius:8px;min-height:90px;display:flex;align-items:center;justify-content:center;text-align:center;color:#999;font-size:13px;padding:10px;outline:none}.pastebox:focus{border-color:#111}.pastebox.got{border-style:solid;border-color:#18a058;color:#18a058}
+.gif.fig{left:auto;right:6px;background:#111}
 .enrow{display:flex;align-items:center;gap:10px;margin-top:6px}.enrow .en{flex:0 0 40px;height:36px;padding:0;border:1px solid var(--line);border-radius:6px;background:#fff;color:#b0b0b0;display:flex;align-items:center;justify-content:center}
 #why{font-size:13px;line-height:1.4;cursor:pointer;flex:1;min-width:0}#why.none{color:#aaa;text-decoration:underline;font-size:12px}
 .enrow .en:hover{color:#e0a800;border-color:#e0b400}
@@ -129,6 +132,7 @@ main{max-width:1280px;margin:0 auto;padding:24px 24px 64px}
 </div>
 <div class="toast" id="toast"></div>
 <div class="tokm" id="tokm"><div class="tokb"><b>에디터 키 넣기</b><p>⚡ 에너지는 에디터만 고를 수 있어요. 처음 한 번만 넣으면 이 브라우저에서 계속 쓸 수 있어요.</p><input id="toki" type="password" placeholder="github_pat_..." autocomplete="off"><div class="tokbt"><button type="button" id="tokc">취소</button><button type="button" id="toks">저장</button></div></div></div>
+<div class="tokm" id="figm"><div class="tokb"><b>피그마 편집본 붙여넣기</b><p>피그마에서 편집본 프레임을 선택해 Cmd+C 한 뒤, 아래 칸을 누르고 Cmd+V 하세요. 실제 이미지 없이 이미지 자리(박스)만 있는 편집본이어야 해요.</p><div class="pastebox" id="figp" contenteditable="true" tabindex="0">여기를 누르고 Cmd+V</div><div class="tokbt"><button type="button" id="figc">취소</button><button type="button" id="figs" disabled>저장</button></div></div></div>
 <div class="tokm" id="whym"><div class="tokb whyb"><b id="whyt">⚡ 왜 에너지가 있나요?</b><p>이 장면을 고른 이유를 적어주세요. 모두에게 같이 보여요.</p><textarea id="whyi" maxlength="300" placeholder="예) 첫 화면에서 질문을 던지고 바로 답을 보여주는 흐름이 좋아서"></textarea><div class="tokbt"><button type="button" id="whyc">취소</button><button type="button" id="whys">저장</button></div></div></div>
 <script>
 const TYPE_ORDER=["공식 판매처", "Hero", "셀럽·인플루언서", "B&A", "그래프", "Hook / Pain Point", "타겟 / 추천 대상", "제품 소개", "USP / Key Benefit", "기능·성분 상세", "인증·수치·임상", "비교", "후기·SNS", "Brand Story", "무드·화보", "정보성 콘텐츠", "How to Use / 사용법", "프로모션 / CTA", "가격 구성", "FAQ", "제품 정보·주의사항", "배송·교환·환불", "Undefined"];
@@ -141,7 +145,34 @@ const VTAGS=["메커니즘·3D 렌더"];
 TYPE_DESC["메커니즘·3D 렌더"]="피부·몸 속에서 일어나는 일을 3D CG로 보여주는 장면: 피부 단면·층, 세포·멜라닌·콜라겐 알갱이, 근육·림프 해부, 성분·패치·기기가 피부에 작용하는 장면 (제품 사진·실사 전후·그래프·표는 제외)";
 const EN="에너지";
 TYPE_DESC[EN]="에너지 있다고 생각되는 장면";
+TYPE_DESC[FG]="피그마 편집본이 있는 장면. 열어서 복사한 뒤 피그마에 붙여넣으면 레이어 그대로 들어가요";
 const BOLT='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
+const FG="편집본";let edits=new Set(),edCache={},edSha=null;
+const fgName=k=>"figma/"+k.replace(/[^A-Za-z0-9_-]/g,"_")+".html";
+const hasEd=s=>edits.has(fkey(s));
+async function ghGetP(p){const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${p}?t=${Date.now()}`,{headers:{Authorization:"Bearer "+getTok(),Accept:"application/vnd.github+json"},cache:"no-store"});if(r.status===404)return {sha:null,text:null};if(!r.ok)throw r.status;const j=await r.json();return {sha:j.sha,text:j.content?decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))):null}}
+async function ghPutP(p,text,sha,msg){const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${p}`,{method:"PUT",headers:{Authorization:"Bearer "+getTok(),Accept:"application/vnd.github+json"},body:JSON.stringify({message:msg,content:b64(text),...(sha?{sha}:{})})});if(!r.ok)throw r.status;return (await r.json()).content.sha}
+let edPend={};try{edPend=JSON.parse(localStorage.getItem("archive_ed_pend")||"{}")}catch(e){}
+function applyEdPend(){const now=Date.now();for(const [k,t] of Object.entries(edPend)){if(now-t>15*60*1000)delete edPend[k];else edits.add(k)}try{localStorage.setItem("archive_ed_pend",JSON.stringify(edPend))}catch(e){}}
+async function loadEd(k){if(edCache[k])return edCache[k];const f=fgName(k);
+  for(const u of [f+"?t="+Date.now(),`https://raw.githubusercontent.com/${REPO}/main/${f}?t=${Date.now()}`]){try{const r=await fetch(u,{cache:"no-store"});if(r.ok){const t=await r.text();if(t.includes("(figma)")){edCache[k]=t;return t}}}catch(e){}}
+  throw 0}
+async function copyFig(s){const k=fkey(s);try{
+  const item=new ClipboardItem({"text/html":loadEd(k).then(t=>new Blob([t],{type:"text/html"})),"text/plain":new Blob([" "],{type:"text/plain"})});
+  await navigator.clipboard.write([item]);toast("편집본을 복사했어요. 피그마에서 Cmd+V 하세요")}
+  catch(e){try{const t=await loadEd(k);await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([t],{type:"text/html"}),"text/plain":new Blob([" "],{type:"text/plain"})})]);toast("편집본을 복사했어요. 피그마에서 Cmd+V 하세요")}catch(_){toast("복사하지 못했어요. 잠시 후 다시 눌러주세요")}}}
+function askFig(){return new Promise(ok=>{const m=$("figm"),p=$("figp"),sv=$("figs");let got=null;p.className="pastebox";p.textContent="여기를 누르고 Cmd+V";sv.disabled=true;m.classList.add("open");setTimeout(()=>p.focus(),30);
+  p.onpaste=e=>{e.preventDefault();const h=e.clipboardData.getData("text/html");if(h&&h.includes("(figma)")){got=h;p.className="pastebox got";p.textContent="피그마 편집본을 받았어요 ("+Math.round(h.length/1024)+"KB). 저장을 눌러주세요";sv.disabled=false}else{got=null;p.className="pastebox";p.textContent="피그마에서 복사한 게 아니에요. 피그마에서 프레임을 선택하고 Cmd+C 해주세요";sv.disabled=true}};
+  p.onkeydown=e=>{if(!(e.metaKey||e.ctrlKey))e.preventDefault()};
+  sv.onclick=()=>{m.classList.remove("open");ok(got)};$("figc").onclick=()=>{m.classList.remove("open");ok(null)}})}
+async function regFig(s){if(enBusy)return;if(!getTok()&&!(await askToken()))return;const h=await askFig();if(!h)return;const k=fkey(s),f=fgName(k);enBusy=true;toast("저장하는 중…");
+  try{const cur=await ghGetP(f);await ghPutP(f,h,cur.sha,"figma edit: "+k);
+    let ok=false;for(let i=0;i<3&&!ok;i++){const c=await ghGetP("edits.json");const set=new Set(c.text?JSON.parse(c.text):[]);set.add(k);try{await ghPutP("edits.json",JSON.stringify([...set]),c.sha,"edits: update");ok=true;edits=set}catch(e){if(e!==409&&e!==422)throw e;await new Promise(r=>setTimeout(r,700))}}
+    if(!ok)throw 0;edits.add(k);edCache[k]=h;edPend[k]=Date.now();applyEdPend();dirty=true;toast("편집본을 저장했어요");showFig(s)}
+  catch(e){enFail(e)}enBusy=false}
+function showFig(s){const el=$("figbox");if(!el)return;const has=hasEd(s);
+  el.innerHTML=(has?`<button type="button" class="figbtn" id="figcp">피그마 편집본 복사</button>`:"")+`<button type="button" class="figreg" id="figrg">${has?"편집본 바꾸기":"편집본 붙여넣기"}</button>`;
+  if(has){$("figcp").onclick=()=>copyFig(s);loadEd(fkey(s)).catch(()=>{})}$("figrg").onclick=()=>regFig(s)}
 const REPO="yklee-cpu/detail-archive",EFILE="energy.json";
 let energy=new Set(),enWhy={},enSha=null,enBusy=false;
 function parseEn(l){const set=new Set(),why={};for(const e of (l||[])){if(typeof e==="string")set.add(e);else if(e&&e.k){set.add(e.k);if(e.r)why[e.k]=e.r}}return {set,why}}
@@ -198,7 +229,7 @@ const THUMB_TAGS=["식품","뷰티","기타","비밀링크","블랙프라이데�
 const THUMB_DESC={"식품":"식품·건강기능식품 상품 썸네일 (비밀링크·블프가 아닌 것)","뷰티":"뷰티 상품 썸네일 (비밀링크·블프가 아닌 것)","기타":"뷰티·식품으로 나누기 애매한 생활·디바이스 상품 썸네일","비밀링크":"상품 페이지나 썸네일에 '비밀링크' 표시가 있는 것. 블프와 겹치면 비밀링크 우선","블랙프라이데이":"썸네일 이미지에 '블프·블랙프라이데이'가 쓰인 것. 수집한 시점 그대로 보관"};
 let thumbs=[],banners=[];
 const BN="배너";const BANNER_TAGS=["모델","제품 연출","라이프스타일","혜택·이벤트","블랙프라이데이"];const BANNER_DESC={"모델":"모델·셀럽·인물이 중심인 배너","제품 연출":"제품 단독 연출컷 위주(소품·배경·3D 포함)","라이프스타일":"사용 장면·공간·무드 위주","혜택·이벤트":"쿠폰·가입혜택·멤버십·이벤트 배너","블랙프라이데이":"블프·블랙위크 시즌 배너. 수집한 시점(2026-11) 그대로 보관"};
-Promise.all([fetch("data.json",{cache:"no-cache"}).then(r=>r.json()),fetch(EFILE+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>{const p=parseEn(l);energy=p.set;enWhy=p.why}),fetch("thumbs.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch("banners.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,_e,t,bn])=>{applyPend();
+Promise.all([fetch("data.json",{cache:"no-cache"}).then(r=>r.json()),fetch(EFILE+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>{const p=parseEn(l);energy=p.set;enWhy=p.why}),fetch("edits.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>{edits=new Set(l);applyEdPend()}),fetch("thumbs.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch("banners.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,_e,_f,t,bn])=>{applyPend();
   pages=d; d.forEach(p=>p.sections.forEach((s,i)=>all.push({...s,page:p,idx:i})));
   thumbs=t.map(x=>({type:x.tags.join(" · "),title:x.title,tags:x.tags,pieces:[{src:x.src,w:x.w,h:x.h}],page:{brand:x.brand,category:"썸네일",url:x.url},th:x}));
   banners=bn.map(x=>({type:x.tags.join(" · "),title:x.title,tags:x.tags,pieces:[{src:x.src,w:x.w,h:x.h}],page:{brand:x.brand,category:BN,url:x.url},th:{...x,id:"bn_"+x.id}}));
@@ -217,12 +248,13 @@ function draw(){
   $("types").innerHTML=[["전체",inCat.length],...types.map(t=>[t,inCat.filter(s=>s.type===t).length])]
     .map(([t,n])=>`<button type="button" class="type" aria-pressed="${st.type===t}" data-t="${esc(t)}">${esc(t)}${t==="전체"?"":`<span class="n">${n}</span>`}</button>`).join("")
     +VTAGS.map(t=>[t,inCat.filter(s=>(s.tags||[]).includes(t)).length]).filter(([t,n])=>n).map(([t,n])=>`<button type="button" class="type vtag" aria-pressed="${st.type===t}" data-t="${esc(t)}">#${esc(t)}${t==="전체"?"":`<span class="n">${n}</span>`}</button>`).join("")
-    +`<button type="button" class="type vtag" aria-pressed="${st.type===EN}" data-t="${EN}">⚡${EN}<span class="n">${inCat.filter(isEn).length}</span></button>`;
+    +`<button type="button" class="type vtag" aria-pressed="${st.type===EN}" data-t="${EN}">⚡${EN}<span class="n">${inCat.filter(isEn).length}</span></button>`
+    +(inCat.some(hasEd)?`<button type="button" class="type vtag" aria-pressed="${st.type===FG}" data-t="${FG}">✎${FG}<span class="n">${inCat.filter(hasEd).length}</span></button>`:"");
   $("types").querySelectorAll("button").forEach(b=>b.onclick=()=>{st.type=b.dataset.t;draw()});
-  shown=inCat.filter(s=>st.type==="전체"||s.type===st.type||(s.tags||[]).includes(st.type)||(st.type===EN&&isEn(s)));
+  shown=inCat.filter(s=>st.type==="전체"||s.type===st.type||(s.tags||[]).includes(st.type)||(st.type===EN&&isEn(s))||(st.type===FG&&hasEd(s)));
   if(!shown.length){$("main").innerHTML=(st.type!=="전체"&&TYPE_DESC[st.type]?`<p class="desc"><b>${esc(st.type)}</b>${esc(TYPE_DESC[st.type])}</p>`:"")+'<div class="empty">'+(st.type===EN?"아직 고른 장면이 없어요. 프레임을 열고 ⚡ 버튼을 눌러보세요.":"이 조건에 맞는 프레임이 아직 없어요.")+'</div>';return;}
   const dsc=st.type!=="전체"&&TYPE_DESC[st.type]?`<p class="desc"><b>${esc(st.type)}</b>${esc(TYPE_DESC[st.type])}</p>`:"";
-  $("main").innerHTML=dsc+`<div class="grid">${shown.map((s,k)=>`<button type="button" class="card" data-k="${k}"><div class="thumb${(s.y1-s.y0)<1333?" short":""}"><div class="sp" style="aspect-ratio:${s.thumb.w}/${s.thumb.h}"><img decoding="async" onerror="retryImg(this)" width="${s.thumb.sw||""}" height="${s.thumb.sh||""}" src="img/${esc(s.thumb.s)}" style="margin-top:-${(s.thumb.y/s.thumb.w*100).toFixed(3)}%" alt=""></div>${s.pieces.some(x=>x.anim)?'<span class="gif">GIF</span>':''}</div><span class="chip">${esc(s.type)}</span><span class="t">${esc(s.title)}</span>${st.type===EN&&whyOf(s)?`<span class="why1">⚡ ${esc(whyOf(s))}</span>`:""}</button>`).join("")}</div>`;
+  $("main").innerHTML=dsc+`<div class="grid">${shown.map((s,k)=>`<button type="button" class="card" data-k="${k}"><div class="thumb${(s.y1-s.y0)<1333?" short":""}"><div class="sp" style="aspect-ratio:${s.thumb.w}/${s.thumb.h}"><img decoding="async" onerror="retryImg(this)" width="${s.thumb.sw||""}" height="${s.thumb.sh||""}" src="img/${esc(s.thumb.s)}" style="margin-top:-${(s.thumb.y/s.thumb.w*100).toFixed(3)}%" alt=""></div>${s.pieces.some(x=>x.anim)?'<span class="gif">GIF</span>':''}${hasEd(s)?'<span class="gif fig">편집본</span>':''}</div><span class="chip">${esc(s.type)}</span><span class="t">${esc(s.title)}</span>${st.type===EN&&whyOf(s)?`<span class="why1">⚡ ${esc(whyOf(s))}</span>`:""}</button>`).join("")}</div>`;
   $("main").querySelectorAll(".card").forEach(b=>b.onclick=()=>open(+b.dataset.k));
 }
 function retryImg(i){const n=+(i.dataset.r||0);if(n>=4)return;i.dataset.r=n+1;const u=i.getAttribute("src").split("?")[0];setTimeout(()=>{i.src=u+"?r="+(n+1)},600*(n+1))}
@@ -278,10 +310,10 @@ function open(k){
   $("side").innerHTML=`<button type="button" class="close" id="x">닫기 ✕</button><span class="chip">${esc(s.type)}</span><h2>${esc(s.title)}</h2>
   <div class="src">${esc(s.page.brand)} · ${esc(s.page.category)}<br><a href="${esc(s.page.url)}" target="_blank" rel="noopener">원본 페이지 ↗</a></div>
   <div class="nav"><button type="button" id="pv" ${k===0?"disabled":""}>← 이전</button><button type="button" id="nx" ${k===shown.length-1?"disabled":""}>다음 →</button></div>
-  <div class="acts"><button type="button" id="cp">복사</button><button type="button" id="sv">저장</button></div><div class="enrow"><button type="button" class="en" id="en" aria-pressed="${isEn(s)}" title="에너지" aria-label="에너지">${BOLT}</button><span id="why"></span></div>`;
+  <div class="acts"><button type="button" id="cp">복사</button><button type="button" id="sv">저장</button></div><div class="enrow"><button type="button" class="en" id="en" aria-pressed="${isEn(s)}" title="에너지" aria-label="에너지">${BOLT}</button><span id="why"></span></div><div id="figbox" style="display:flex;flex-direction:column"></div>`;
   $("x").onclick=close; $("pv").onclick=()=>open(k-1); $("nx").onclick=()=>open(k+1);
   $("cp").onclick=()=>copyFrame(s); $("sv").onclick=()=>saveFrame(s);
-  $("en").onclick=()=>toggleEn(s,$("en"));showWhy(s);
+  $("en").onclick=()=>toggleEn(s,$("en"));showWhy(s);showFig(s);
   $("modal").classList.add("open");toTop();
 }
 $("home").onclick=e=>{e.preventDefault();close();st.cat="전체";st.type="전체";draw();window.scrollTo(0,0)};
