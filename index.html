@@ -98,7 +98,10 @@ main{max-width:1280px;margin:0 auto;padding:24px 24px 64px}
 .tokm{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50}.tokm.open{display:flex}
 .tokb{background:#fff;border-radius:10px;padding:20px;width:min(360px,90vw);font-size:13px}.tokb p{color:#666;margin:8px 0 12px;line-height:1.5}
 .tokb input{width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:6px;padding:8px}.tokbt{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
-.tokbt button{border:1px solid #ddd;border-radius:6px;padding:6px 12px;background:#fff}.tokbt #toks{background:#111;color:#fff;border-color:#111}
+.whyb textarea{width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:6px;padding:8px;min-height:84px;font:inherit;resize:vertical}
+.why{margin-top:14px;padding:10px 12px;background:#fff8d6;border-radius:8px;font-size:13px;line-height:1.5}.why b{display:block;font-size:12px;margin-bottom:4px}.why p{margin:0;white-space:pre-wrap}.why button{margin-top:6px;border:0;background:none;padding:0;color:#666;text-decoration:underline;font-size:12px;cursor:pointer}
+.card .why1{font-size:12px;color:#7a6400;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tokbt button{border:1px solid #ddd;border-radius:6px;padding:6px 12px;background:#fff}.tokbt #whys:disabled{opacity:.35}.tokbt #whys{background:#111;color:#fff;border-color:#111}.tokbt #toks{background:#111;color:#fff;border-color:#111}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111;color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 
@@ -126,6 +129,7 @@ main{max-width:1280px;margin:0 auto;padding:24px 24px 64px}
 </div>
 <div class="toast" id="toast"></div>
 <div class="tokm" id="tokm"><div class="tokb"><b>에디터 키 넣기</b><p>⚡ 에너지는 에디터만 고를 수 있어요. 처음 한 번만 넣으면 이 브라우저에서 계속 쓸 수 있어요.</p><input id="toki" type="password" placeholder="github_pat_..." autocomplete="off"><div class="tokbt"><button type="button" id="tokc">취소</button><button type="button" id="toks">저장</button></div></div></div>
+<div class="tokm" id="whym"><div class="tokb whyb"><b id="whyt">⚡ 왜 에너지가 있나요?</b><p>이 장면을 고른 이유를 적어주세요. 모두에게 같이 보여요.</p><textarea id="whyi" maxlength="300" placeholder="예) 첫 화면에서 질문을 던지고 바로 답을 보여주는 흐름이 좋아서"></textarea><div class="tokbt"><button type="button" id="whyc">취소</button><button type="button" id="whys">저장</button></div></div></div>
 <script>
 const TYPE_ORDER=["공식 판매처", "Hero", "셀럽·인플루언서", "B&A", "그래프", "Hook / Pain Point", "타겟 / 추천 대상", "제품 소개", "USP / Key Benefit", "기능·성분 상세", "인증·수치·임상", "비교", "후기·SNS", "Brand Story", "무드·화보", "정보성 콘텐츠", "How to Use / 사용법", "프로모션 / CTA", "가격 구성", "FAQ", "제품 정보·주의사항", "배송·교환·환불", "Undefined"];
 const TYPE_DESC={"공식 판매처":"정품 인증, 공식 판매처 안내, 가품·유사품 주의 배너","Hero":"페이지에서 제품을 처음 보여주는 대표 키비주얼 (페이지당 1개, 할인 배너는 제외)","셀럽·인플루언서":"셀럽·인플루언서의 사용 장면이나 SNS 캡처 모음","B&A":"사용 전/후 비교 사진, 같은 장면의 시연 전후 (GIF 포함)","그래프":"막대·선 그래프가 중심인 데이터","Hook / Pain Point":"고객의 고민이나 불편을 질문·공감으로 꺼내는 도입부","타겟 / 추천 대상":"이런 분께 추천해요, 사용 대상을 짚어주는 구성","제품 소개":"제품명과 키비주얼이 중심인 제품 등장·라인업 소개","USP / Key Benefit":"핵심 효과·장점을 요약해서 나열","기능·성분 상세":"성분 하나, 기술 하나를 깊게 설명","인증·수치·임상":"인체적용시험, 인증서, 수상, 판매량 등 신뢰 근거","비교":"기존 제품이나 경쟁 제품과 나란히 비교","후기·SNS":"일반 소비자 후기, 리뷰, 사용 인증","Brand Story":"브랜드의 철학, 역사, 개발 이야기를 글로 풀어냄","무드·화보":"설명 없이 분위기를 만드는 화보·이미지 컷","정보성 콘텐츠":"제품 밖의 지식·원리를 알려주는 교육형 콘텐츠","How to Use / 사용법":"사용 방법, 순서, 루틴 안내","프로모션 / CTA":"할인, 증정, 기간 한정, 환불 보장, 이벤트 (위치 무관)","가격 구성":"세트·옵션별 가격표 카드","FAQ":"자주 묻는 질문","제품 정보·주의사항":"상품정보고시, 전성분, 주의사항","배송·교환·환불":"배송 일정, 교환·환불 안내","Undefined":"분류가 애매해서 확인을 기다리는 프레임"};
@@ -136,10 +140,13 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const VTAGS=["메커니즘·3D 렌더"];
 TYPE_DESC["메커니즘·3D 렌더"]="피부·몸 속에서 일어나는 일을 3D CG로 보여주는 장면: 피부 단면·층, 세포·멜라닌·콜라겐 알갱이, 근육·림프 해부, 성분·패치·기기가 피부에 작용하는 장면 (제품 사진·실사 전후·그래프·표는 제외)";
 const EN="에너지";
-TYPE_DESC[EN]="에너지 있다고 고른 장면. 프레임을 열고 ⚡ 버튼을 누르면 바로 여기 모이고, 모두에게 보여요 (에디터만 누를 수 있어요)";
+TYPE_DESC[EN]="에너지 있다고 고른 장면. 프레임을 열고 ⚡ 버튼을 누르면 고른 이유와 함께 여기 모이고, 모두에게 보여요 (에디터만 누를 수 있어요)";
 const BOLT='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
 const REPO="yklee-cpu/detail-archive",EFILE="energy.json";
-let energy=new Set(),enSha=null,enBusy=false;
+let energy=new Set(),enWhy={},enSha=null,enBusy=false;
+function parseEn(l){const set=new Set(),why={};for(const e of (l||[])){if(typeof e==="string")set.add(e);else if(e&&e.k){set.add(e.k);if(e.r)why[e.k]=e.r}}return {set,why}}
+const packEn=(set,why)=>[...set].map(k=>why[k]?{k,r:why[k]}:k);
+const whyOf=s=>enWhy[fkey(s)]||"";
 const fkey=s=>s.th?"th:"+s.th.id:s.page.id+"@"+s.y0;
 const isEn=s=>energy.has(fkey(s));
 const getTok=()=>{try{return localStorage.getItem("archive_gh_token")||""}catch(e){return ""}};
@@ -150,19 +157,28 @@ async function ghPut(list,sha){const r=await fetch(`https://api.github.com/repos
   body:JSON.stringify({message:"energy: update",content:b64(JSON.stringify(list,null,0)),...(sha?{sha}:{})})});if(!r.ok)throw r.status;return (await r.json()).content.sha}
 let enPend={};try{enPend=JSON.parse(localStorage.getItem("archive_en_pend")||"{}")}catch(e){}
 const savePend=()=>{try{localStorage.setItem("archive_en_pend",JSON.stringify(enPend))}catch(e){}};
-function applyPend(){const now=Date.now();for(const [k,v] of Object.entries(enPend)){if(now-v.t>15*60*1000){delete enPend[k];continue}v.on?energy.add(k):energy.delete(k)}savePend()}
+function applyPend(){const now=Date.now();for(const [k,v] of Object.entries(enPend)){if(now-v.t>15*60*1000){delete enPend[k];continue}if(v.on){energy.add(k);if(v.r)enWhy[k]=v.r}else{energy.delete(k);delete enWhy[k]}}savePend()}
+function askWhy(prev){return new Promise(ok=>{const m=$("whym"),i=$("whyi"),b=$("whys");$("whyt").textContent=prev?"⚡ 이유 고치기":"⚡ 왜 에너지가 있나요?";m.classList.add("open");i.value=prev||"";const chk=()=>{b.disabled=!i.value.trim()};i.oninput=chk;chk();setTimeout(()=>i.focus(),30);
+  b.onclick=()=>{const v=i.value.trim();if(!v)return;m.classList.remove("open");ok(v)};$("whyc").onclick=()=>{m.classList.remove("open");ok(null)}})}
 function askToken(){return new Promise(ok=>{const m=$("tokm");m.classList.add("open");const i=$("toki");i.value="";i.focus();
   $("toks").onclick=()=>{const v=i.value.trim();if(v){try{localStorage.setItem("archive_gh_token",v)}catch(e){}}m.classList.remove("open");ok(!!v)};
   $("tokc").onclick=()=>{m.classList.remove("open");ok(false)}})}
+async function saveEn(k,want,why){let ok=false;for(let tries=0;tries<3&&!ok;tries++){const cur=await ghGet();const {set,why:W}=parseEn(cur.list);
+    for(const [pk,pv] of Object.entries(enPend))if(pk!==k&&Date.now()-pv.t<15*60*1000){if(pv.on){set.add(pk);if(pv.r)W[pk]=pv.r}else{set.delete(pk);delete W[pk]}}
+    if(want){set.add(k);if(why)W[k]=why}else{set.delete(k);delete W[k]}
+    try{enSha=await ghPut(packEn(set,W),cur.sha);ok=true;energy=set;enWhy=W}catch(e){if(e!==409&&e!==422)throw e;await new Promise(r=>setTimeout(r,700))}}
+  if(!ok)throw 0;enPend[k]={on:want,r:why||"",t:Date.now()};savePend();dirty=true}
+function enFail(e){if(e===401||e===403||e===404){try{localStorage.removeItem("archive_gh_token")}catch(_){}toast("에디터 키가 맞지 않아요. 다시 눌러서 넣어주세요")}else toast("저장하지 못했어요. 잠시 후 다시 눌러주세요")}
 async function toggleEn(s,btn){if(enBusy)return;if(!getTok()&&!(await askToken()))return;
-  const k=fkey(s),want=!isEn(s);enBusy=true;btn.disabled=true;btn.setAttribute("aria-pressed",want);
-  try{let ok=false;for(let tries=0;tries<3&&!ok;tries++){const cur=await ghGet();const set=new Set(cur.list);
-      for(const [pk,pv] of Object.entries(enPend))if(pk!==k&&Date.now()-pv.t<15*60*1000)(pv.on?set.add(pk):set.delete(pk));
-      want?set.add(k):set.delete(k);
-      try{enSha=await ghPut([...set],cur.sha);ok=true;energy=set}catch(e){if(e!==409&&e!==422)throw e;await new Promise(r=>setTimeout(r,700))}}
-    if(!ok)throw 0;enPend[k]={on:want,t:Date.now()};savePend();dirty=true;toast(want?"⚡ 에너지에 담았어요 (모두에게 보여요)":"에너지에서 뺐어요")}
-  catch(e){btn.setAttribute("aria-pressed",!want);if(e===401||e===403||e===404){try{localStorage.removeItem("archive_gh_token")}catch(_){}toast("에디터 키가 맞지 않아요. 다시 눌러서 넣어주세요")}else toast("저장하지 못했어요. 잠시 후 다시 눌러주세요")}
+  const k=fkey(s),want=!isEn(s);let why="";if(want){why=await askWhy("");if(!why)return}
+  enBusy=true;btn.disabled=true;btn.setAttribute("aria-pressed",want);
+  try{await saveEn(k,want,why);toast(want?"⚡ 이유와 함께 에너지에 담았어요":"에너지에서 뺐어요");showWhy(s)}
+  catch(e){btn.setAttribute("aria-pressed",!want);enFail(e)}
   enBusy=false;btn.disabled=false}
+async function editWhy(s){if(enBusy)return;if(!getTok()&&!(await askToken()))return;const why=await askWhy(whyOf(s));if(!why)return;
+  enBusy=true;try{await saveEn(fkey(s),true,why);toast("이유를 고쳤어요");showWhy(s)}catch(e){enFail(e)}enBusy=false}
+function showWhy(s){const el=$("why");if(!el)return;if(!isEn(s)){el.innerHTML="";el.className="";return}const w=whyOf(s);el.className="why";
+  el.innerHTML=`<b>⚡ 에너지 이유</b><p>${w?esc(w):"아직 이유가 없어요."}</p><button type="button" id="whye">${w?"이유 고치기":"이유 적기"}</button>`;$("whye").onclick=()=>editWhy(s)}
 let dirty=false;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1600)}
 function loadImg(u){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u})}
@@ -183,12 +199,12 @@ const THUMB_TAGS=["식품","뷰티","기타","비밀링크","블랙프라이데�
 const THUMB_DESC={"식품":"식품·건강기능식품 상품 썸네일 (비밀링크·블프가 아닌 것)","뷰티":"뷰티 상품 썸네일 (비밀링크·블프가 아닌 것)","기타":"뷰티·식품으로 나누기 애매한 생활·디바이스 상품 썸네일","비밀링크":"상품 페이지나 썸네일에 '비밀링크' 표시가 있는 것. 블프와 겹치면 비밀링크 우선","블랙프라이데이":"썸네일 이미지에 '블프·블랙프라이데이'가 쓰인 것. 수집한 시점 그대로 보관"};
 let thumbs=[],banners=[];
 const BN="배너";const BANNER_TAGS=["모델","제품 연출","라이프스타일","혜택·이벤트","블랙프라이데이"];const BANNER_DESC={"모델":"모델·셀럽·인물이 중심인 배너","제품 연출":"제품 단독 연출컷 위주(소품·배경·3D 포함)","라이프스타일":"사용 장면·공간·무드 위주","혜택·이벤트":"쿠폰·가입혜택·멤버십·이벤트 배너","블랙프라이데이":"블프·블랙위크 시즌 배너. 수집한 시점(2026-11) 그대로 보관"};
-Promise.all([fetch("data.json",{cache:"no-cache"}).then(r=>r.json()),fetch(EFILE+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>{energy=new Set(l)}),fetch("thumbs.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch("banners.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,_e,t,bn])=>{applyPend();
+Promise.all([fetch("data.json",{cache:"no-cache"}).then(r=>r.json()),fetch(EFILE+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>{const p=parseEn(l);energy=p.set;enWhy=p.why}),fetch("thumbs.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch("banners.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,_e,t,bn])=>{applyPend();
   pages=d; d.forEach(p=>p.sections.forEach((s,i)=>all.push({...s,page:p,idx:i})));
   thumbs=t.map(x=>({type:x.tags.join(" · "),title:x.title,tags:x.tags,pieces:[{src:x.src,w:x.w,h:x.h}],page:{brand:x.brand,category:"썸네일",url:x.url},th:x}));
   banners=bn.map(x=>({type:x.tags.join(" · "),title:x.title,tags:x.tags,pieces:[{src:x.src,w:x.w,h:x.h}],page:{brand:x.brand,category:BN,url:x.url},th:{...x,id:"bn_"+x.id}}));
   draw();
-  if(getTok())ghGet().then(c=>{energy=new Set(c.list);enSha=c.sha;applyPend();const y=scrollY;if(cur<0){draw();scrollTo(0,y)}}).catch(()=>{});
+  if(getTok())ghGet().then(c=>{const p=parseEn(c.list);energy=p.set;enWhy=p.why;enSha=c.sha;applyPend();const y=scrollY;if(cur<0){draw();scrollTo(0,y)}}).catch(()=>{});
 }).catch(()=>{$("main").innerHTML='<div class="empty">데이터를 불러오지 못했어요. 새로고침해 주세요.</div>'});
 function draw(){
   const CO=["뷰티","건기식","기타"];const cats=["전체",...CO,...[...new Set(pages.map(p=>p.category))].filter(c=>!CO.includes(c)),"썸네일",BN,BP];
@@ -207,7 +223,7 @@ function draw(){
   shown=inCat.filter(s=>st.type==="전체"||s.type===st.type||(s.tags||[]).includes(st.type)||(st.type===EN&&isEn(s)));
   if(!shown.length){$("main").innerHTML=(st.type!=="전체"&&TYPE_DESC[st.type]?`<p class="desc"><b>${esc(st.type)}</b>${esc(TYPE_DESC[st.type])}</p>`:"")+'<div class="empty">'+(st.type===EN?"아직 고른 장면이 없어요. 프레임을 열고 ⚡ 버튼을 눌러보세요.":"이 조건에 맞는 프레임이 아직 없어요.")+'</div>';return;}
   const dsc=st.type!=="전체"&&TYPE_DESC[st.type]?`<p class="desc"><b>${esc(st.type)}</b>${esc(TYPE_DESC[st.type])}</p>`:"";
-  $("main").innerHTML=dsc+`<div class="grid">${shown.map((s,k)=>`<button type="button" class="card" data-k="${k}"><div class="thumb${(s.y1-s.y0)<1333?" short":""}"><div class="sp" style="aspect-ratio:${s.thumb.w}/${s.thumb.h}"><img decoding="async" onerror="retryImg(this)" width="${s.thumb.sw||""}" height="${s.thumb.sh||""}" src="img/${esc(s.thumb.s)}" style="margin-top:-${(s.thumb.y/s.thumb.w*100).toFixed(3)}%" alt=""></div>${s.pieces.some(x=>x.anim)?'<span class="gif">GIF</span>':''}</div><span class="chip">${esc(s.type)}</span><span class="t">${esc(s.title)}</span></button>`).join("")}</div>`;
+  $("main").innerHTML=dsc+`<div class="grid">${shown.map((s,k)=>`<button type="button" class="card" data-k="${k}"><div class="thumb${(s.y1-s.y0)<1333?" short":""}"><div class="sp" style="aspect-ratio:${s.thumb.w}/${s.thumb.h}"><img decoding="async" onerror="retryImg(this)" width="${s.thumb.sw||""}" height="${s.thumb.sh||""}" src="img/${esc(s.thumb.s)}" style="margin-top:-${(s.thumb.y/s.thumb.w*100).toFixed(3)}%" alt=""></div>${s.pieces.some(x=>x.anim)?'<span class="gif">GIF</span>':''}</div><span class="chip">${esc(s.type)}</span><span class="t">${esc(s.title)}</span>${st.type===EN&&whyOf(s)?`<span class="why1">⚡ ${esc(whyOf(s))}</span>`:""}</button>`).join("")}</div>`;
   $("main").querySelectorAll(".card").forEach(b=>b.onclick=()=>open(+b.dataset.k));
 }
 function retryImg(i){const n=+(i.dataset.r||0);if(n>=4)return;i.dataset.r=n+1;const u=i.getAttribute("src").split("?")[0];setTimeout(()=>{i.src=u+"?r="+(n+1)},600*(n+1))}
@@ -262,16 +278,16 @@ function open(k){
   $("side").innerHTML=`<button type="button" class="close" id="x">닫기 ✕</button><span class="chip">${esc(s.type)}</span><h2>${esc(s.title)}</h2>
   <div class="src">${esc(s.page.brand)} · ${esc(s.page.category)}<br><a href="${esc(s.page.url)}" target="_blank" rel="noopener">원본 페이지 ↗</a></div>
   <div class="nav"><button type="button" id="pv" ${k===0?"disabled":""}>← 이전</button><button type="button" id="nx" ${k===shown.length-1?"disabled":""}>다음 →</button></div>
-  <div class="acts"><button type="button" id="cp">복사</button><button type="button" id="sv">저장</button><button type="button" class="en" id="en" aria-pressed="${isEn(s)}" title="에너지" aria-label="에너지">${BOLT}</button></div>`;
+  <div class="acts"><button type="button" id="cp">복사</button><button type="button" id="sv">저장</button><button type="button" class="en" id="en" aria-pressed="${isEn(s)}" title="에너지" aria-label="에너지">${BOLT}</button></div><div id="why"></div>`;
   $("x").onclick=close; $("pv").onclick=()=>open(k-1); $("nx").onclick=()=>open(k+1);
   $("cp").onclick=()=>copyFrame(s); $("sv").onclick=()=>saveFrame(s);
-  $("en").onclick=()=>toggleEn(s,$("en"));
+  $("en").onclick=()=>toggleEn(s,$("en"));showWhy(s);
   $("modal").classList.add("open");
 }
 $("home").onclick=e=>{e.preventDefault();close();st.cat="전체";st.type="전체";draw();window.scrollTo(0,0)};
 function close(){$("modal").classList.remove("open");cur=-1;if(dirty){dirty=false;const y=window.scrollY;draw();window.scrollTo(0,y)}}
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")close()});
-document.addEventListener("keydown",e=>{if(cur<0)return;if(e.key==="Escape")close();const L=mode==="page"?plist:shown,f=mode==="page"?openPage:open;if(e.key==="ArrowRight"&&cur<L.length-1)f(cur+1);if(e.key==="ArrowLeft"&&cur>0)f(cur-1)});
+document.addEventListener("keydown",e=>{if(cur<0)return;if(/INPUT|TEXTAREA/.test(e.target.tagName)||document.querySelector(".tokm.open"))return;if(e.key==="Escape")close();const L=mode==="page"?plist:shown,f=mode==="page"?openPage:open;if(e.key==="ArrowRight"&&cur<L.length-1)f(cur+1);if(e.key==="ArrowLeft"&&cur>0)f(cur-1)});
 </script>
 </body>
 </html>
