@@ -1,5 +1,18 @@
 [
 {
+"id": "researchers",
+"brand": "리서쳐스 (RESEARCHERS)",
+"title": "투비알 2BR 남성 비오틴",
+"tags": [
+"식품"
+],
+"src": "th_researchers.webp",
+"w": 712,
+"h": 712,
+"url": "https://researchers.kr/shop/?idx=81",
+"archived": "2026-12-04"
+},
+{
 "id": "pronutrition",
 "brand": "프로뉴트리션 (PRO NUTRITION)",
 "title": "듀얼플랜 다이어트 유산균",
