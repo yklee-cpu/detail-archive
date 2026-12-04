@@ -1,5 +1,18 @@
 [
 {
+"id": "nutrakos",
+"brand": "누트라코스 (NUTRAKOS)",
+"title": "데일리 아미노샷",
+"tags": [
+"식품"
+],
+"src": "th_nutrakos.webp",
+"w": 712,
+"h": 712,
+"url": "https://nutrakos.co.kr/product/detail.html?product_no=112",
+"archived": "2026-12-04"
+},
+{
 "id": "denps",
 "brand": "덴프스 (Denps)",
 "title": "덴마크 유산균이야기 우먼",
