@@ -1,5 +1,18 @@
 [
 {
+"id": "lifepharm",
+"brand": "생활약속 (Lifepharm)",
+"title": "기분전환 알파플러스V",
+"tags": [
+"식품"
+],
+"src": "th_lifepharm.webp",
+"w": 712,
+"h": 712,
+"url": "https://lifepharm.kr/product/detail.html?product_no=233",
+"archived": "2026-12-04"
+},
+{
 "id": "nutrakos",
 "brand": "누트라코스 (NUTRAKOS)",
 "title": "데일리 아미노샷",
