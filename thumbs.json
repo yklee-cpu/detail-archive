@@ -1,5 +1,18 @@
 [
 {
+"id": "laka",
+"brand": "라카 (Laka)",
+"title": "키스프루프 글로스",
+"tags": [
+"뷰티"
+],
+"src": "th_laka.webp",
+"w": 712,
+"h": 712,
+"url": "https://laka.co.kr/product/detail.html?product_no=208",
+"archived": "2026-12-04"
+},
+{
 "id": "evercell",
 "brand": "에버셀 (evercell)",
 "title": "셀 유스 엑소좀 PDRN 플럼핑 미스트 앰플",
