@@ -1,5 +1,18 @@
 [
 {
+"id": "dexcanic",
+"brand": "덱카닉 (Dexcanic)",
+"title": "덱카닉정 Premium Formula 2.0",
+"tags": [
+"식품"
+],
+"src": "th_dexcanic.webp",
+"w": 712,
+"h": 712,
+"url": "https://dexcanic.kr/product/detail.html?product_no=10",
+"archived": "2026-12-09"
+},
+{
 "id": "celladix_vitoxil",
 "brand": "셀라딕스 (Celladix)",
 "title": "비톡실 세럼",
