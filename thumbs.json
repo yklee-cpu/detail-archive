@@ -1,5 +1,18 @@
 [
 {
+"id": "medicube_egf_nad",
+"brand": "메디큐브 (medicube)",
+"title": "EGF NAD 탄력 앰플",
+"tags": [
+"뷰티"
+],
+"src": "th_medicube_egf_nad.webp",
+"w": 712,
+"h": 759,
+"url": "https://themedicube.co.kr/product/detail.html?product_no=2698",
+"archived": "2026-12-11"
+},
+{
 "id": "medicube_zero_pad",
 "brand": "메디큐브 (medicube)",
 "title": "제로모공패드 2.0",
