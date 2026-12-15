@@ -1,5 +1,18 @@
 [
 {
+"id": "refilled_tonic",
+"brand": "리필드",
+"title": "사이토카인 cADPR 스칼프 부스터 토닉",
+"tags": [
+"뷰티"
+],
+"src": "th_refilled_tonic.webp",
+"w": 712,
+"h": 712,
+"url": "https://refilled.co.kr/product/cadpr%EF%B8%8F-%EB%B6%80%EC%8A%A4%ED%84%B0-%ED%86%A0%EB%8B%89/243/category/42/display/1/",
+"archived": "2026-12-15"
+},
+{
 "id": "refilled_ampoule",
 "brand": "리필드",
 "title": "cADPR Exo 77 스칼프 앰플",
