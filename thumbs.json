@@ -1,5 +1,18 @@
 [
 {
+"id": "well247_bodycut",
+"brand": "웰247 (Well247)",
+"title": "바디컷튠핏 V2",
+"tags": [
+"기타"
+],
+"src": "th_well247_bodycut.webp",
+"w": 712,
+"h": 712,
+"url": "https://well247.co.kr/product/detail.html?product_no=70",
+"archived": "2026-12-15"
+},
+{
 "id": "refilled_tonic",
 "brand": "리필드",
 "title": "사이토카인 cADPR 스칼프 부스터 토닉",
